@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tran Trung Thanh - Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Element for snow effect -->
+    <div class="snow" aria-hidden="true">
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❄</div>
+    </div>
+
+    <div class="container">
+      <h1>Welcome to My Portfolio!</h1>
+      <h2>My name is Tran Trung Thanh</h2>
+      <img src="./img/Trantrungthanh.jpg" alt="TTT" />
+
+      <!-- Section About -->
+      <section class="background-section">
+        <h2>About</h2>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa ab
+          inventore earum aperiam aut numquam.
+        </p>
+      </section>
+
+      <!-- Section Education -->
+      <section class="background-section">
+        <h2>Education</h2>
+        <ol>
+          <li>2021 - Tốt nghiệp ĐH ABC</li>
+          <li>2022 - Tốt nghiệp ĐH XYZ</li>
+          <li>2023 - Fresh Staff tại MindX</li>
+          <li>
+            2025 - Tham gia khoá học HTML/CSS tại
+            <a href="https://mindx.vn/" target="_blank">MindX</a>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Section Experience -->
+      <section class="background-section">
+        <h2>Experience</h2>
+        <ol>
+          <li>Làm việc tại MindX từ ngày tháng năm đến ngày tháng năm</li>
+          <li>Lorem ipsum dolor sit amet.</li>
+        </ol>
+      </section>
+
+      <!-- Section Skills -->
+      <section class="background-section">
+        <h2>Skills</h2>
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Python</li>
+          <li>PHP</li>
+          <li>C#</li>
+          <li>C++</li>
+          <li>Java</li>
+          <li>Angular</li>
+        </ul>
+      </section>
+
+      <!-- Footer Section -->
+      <footer>
+        <a href="contact.html">CONTACT ME</a>
+      </footer>
+    </div>
+
+    <script>
+      // Thêm hiệu ứng tuyết rơi ngẫu nhiên
+      document.addEventListener("DOMContentLoaded", function () {
+        const snowContainer = document.querySelector(".snow");
+        const numberOfSnowflakes = 30; // Số lượng bông tuyết
+
+        // Tạo bông tuyết ngẫu nhiên
+        for (let i = 0; i < numberOfSnowflakes; i++) {
+          const snowflake = document.createElement("div");
+          snowflake.classList.add("snowflake");
+          snowflake.textContent = "❄";
+
+          // Tạo vị trí ngẫu nhiên cho bông tuyết
+          snowflake.style.left = `${Math.random() * 100}vw`; // Đặt vị trí left ngẫu nhiên từ 0 đến 100% chiều rộng
+          snowflake.style.animationDuration = `${Math.random() * 3 + 7}s`; // Tạo độ dài thời gian ngẫu nhiên
+          snowflake.style.animationDelay = `${Math.random() * 5}s`; // Tạo độ trễ ngẫu nhiên
+
+          // Thêm bông tuyết vào container
+          snowContainer.appendChild(snowflake);
+        }
+      });
+
+      // Mảng chứa các URL ảnh nền
+      const backgroundImages = [
+        "url('./img/dfsg.jpg')",
+        "url('./img/trantrungkien.jpg')",
+        "url('./img/hkj.png')",
+        "url('./img/fgh.png')",
+      ];
+
+      // Chọn ngẫu nhiên một ảnh nền từ mảng
+      const randomIndex = Math.floor(Math.random() * backgroundImages.length);
+      const randomBackground = backgroundImages[randomIndex];
+
+      // Áp dụng ảnh nền ngẫu nhiên vào tất cả các section có class "background-section"
+      document.querySelectorAll('.background-section').forEach((section) => {
+        section.style.backgroundImage = randomBackground;
+        section.style.backgroundSize = "cover";
+        section.style.backgroundPosition = "center";
+        section.style.backgroundAttachment = "fixed";
+      });
+    </script>
+  </body>
+</html>
